@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>S Y N ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: #fff;
+            overflow: hidden;
+            color: #333;
+        }
+
+        /* =========================
+           PANTALLA INICIAL
+        ========================= */
+
+        #inicio {
+            width: 100vw;
+            height: 100vh;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .titulo {
+            position: absolute;
+            top: 45px;
+            font-family: Arial, sans-serif;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 12px;
+            color: #222;
+        }
+
+        .subtitulo {
+            position: absolute;
+            top: 90px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: #999;
+        }
+
+        .corazon {
+            border: none;
+            background: transparent;
+            font-size: 90px;
+            cursor: pointer;
+            animation: latido 1.5s infinite;
+            filter: drop-shadow(0 8px 10px rgba(255, 0, 0, 0.15));
+            transition: transform 0.3s;
+            z-index: 10;
+        }
+
+        .corazon:hover {
+            transform: scale(1.15);
+        }
+
+        .texto-corazon {
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        @keyframes latido {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.12);
+            }
+        }
+
+        /* =========================
+           CORAZONES FLOTANTES
+        ========================= */
+
+        .corazon-flotante {
+            position: absolute;
+            color: #ff3b3b;
+            font-size: 20px;
+            pointer-events: none;
+            animation: subir 4s linear forwards;
+        }
+
+        @keyframes subir {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* =========================
+           CARTA
+        ========================= */
+
+        #carta {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            background: #fff;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 25px;
+            overflow-y: auto;
+        }
+
+        .carta-contenido {
+            width: 100%;
+            max-width: 700px;
+            background: #fff;
+            padding: 45px 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border: 1px solid #f2f2f2;
+            animation: aparecer 1s ease;
+            text-align: center;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .carta-titulo {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .corazon-pequeno {
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        /* Estilo para el mensaje romántico fijo */
+        .mensaje-fijo {
+            font-family: Georgia, serif;
+            font-size: 24px;
+            line-height: 1.6;
+            color: #d62828;
+            font-style: italic;
+            margin: 20px 0;
+            word-wrap: break-word;
+        }
+
+        .volver {
+            display: block;
+            margin: 35px auto 0;
+            padding: 11px 28px;
+            border: none;
+            border-radius: 30px;
+            background: #ff3b3b;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .volver:hover {
+            background: #e62d2d;
+            transform: scale(1.05);
+        }
+
+        /* =========================
+           MÓVIL
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .titulo {
+                font-size: 26px;
+                letter-spacing: 8px;
+            }
+
+            .subtitulo {
+                font-size: 11px;
+            }
+
+            .corazon {
+                font-size: 80px;
+            }
+
+            .carta-contenido {
+                padding: 30px 20px;
+            }
+
+            .carta-titulo {
+                font-size: 26px;
+            }
+
+            .mensaje-fijo {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         INICIO
+    ========================== -->
+
+    <section id="inicio">
+
+        <div class="titulo">
+            S Y N
+        </div>
+
+        <div class="subtitulo">
+            UNA PEQUEÑA SORPRESA
+        </div>
+
+        <button class="corazon" onclick="abrirCarta()">
+            ❤️
+        </button>
+
+        <div class="texto-corazon">
+            Tocá el corazón
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CARTA
+    ========================== -->
+
+    <section id="carta">
+
+        <div class="carta-contenido">
+
+            <div class="carta-titulo">
+                Para vos
+            </div>
+
+            <div class="corazon-pequeno">
+                ❤️
+            </div>
+
+            <!-- Mensaje fijo en lugar del área editable -->
+            <p class="mensaje-fijo">
+                Te amo mucho mi amor sin importar lo que pase.
+            </p>
+
+            <button class="volver" onclick="volver()">
+                Volver
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        function abrirCarta() {
+
+            // Crear corazones flotantes
+            for (let i = 0; i < 20; i++) {
+
+                let corazon = document.createElement("div");
+
+                corazon.classList.add("corazon-flotante");
+
+                corazon.innerHTML = "❤️";
+
+                corazon.style.left =
+                    Math.random() * 100 + "vw";
+
+                corazon.style.bottom = "0px";
+
+                corazon.style.animationDuration =
+                    (3 + Math.random() * 3) + "s";
+
+                corazon.style.fontSize =
+                    (12 + Math.random() * 20) + "px";
+
+                document.body.appendChild(corazon);
+
+                setTimeout(() => {
+                    corazon.remove();
+                }, 6000);
+            }
+
+            // Pequeña espera para mostrar la animación
+            setTimeout(() => {
+
+                document.getElementById("inicio").style.display = "none";
+
+                document.getElementById("carta").style.display = "flex";
+
+            }, 700);
+        }
+
+
+        function volver() {
+
+            document.getElementById("carta").style.display = "none";
+
+            document.getElementById("inicio").style.display = "flex";
+
+        }
+
+    </script>
+
+</body>
+</html>
